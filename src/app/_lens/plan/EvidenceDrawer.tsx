@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Answer } from "@/lib/plan/answer";
 import { explainCheck, explainDate, explainTime } from "@/lib/plan/explain";
 import { formatTime } from "@/lib/plan/merge";
+import { supportingEvidence } from "@/lib/plan/provenance";
 import type { Plan } from "@/lib/plan/types";
 import { formatDate, WEEKDAY_NAMES } from "@/lib/resolve/dates";
 import type { Evidence } from "@/lib/schemas/evidence";
@@ -18,17 +19,31 @@ import { buttonClass, Chip, Crop, palette, Swatch } from "../ui";
 
 const MEETING = { lecture: "lecture", discussion: "discussion", lab: "lab", other: "class" };
 
-function Source({ inputs, e }: { inputs: Input[]; e: Evidence }) {
+function Source({ inputs, e, reasons }: { inputs: Input[]; e: Evidence; reasons: string[] }) {
   const input = inputs.find((i) => i.id === e.source_id);
   const page = input?.pages.find((p) => (p.page ?? null) === (e.page ?? null)) ?? null;
   return (
-    <figure className="flex flex-col gap-2">
-      {page ? <Crop page={page} evidence={e} maxHeight={220} /> : null}
+    <figure className="flex flex-col gap-2 rounded-xl border border-line p-4">
+      <div className="text-xs font-medium text-ink-2">{reasons.join(" · ")}</div>
+      {page?.url && e.bbox ? (
+        <Crop page={page} evidence={e} maxHeight={220} />
+      ) : page?.url ? (
+        <div className="rounded-lg border border-line bg-well p-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local page image prepared from the upload */}
+          <img src={page.url} alt={`${input?.label ?? "Source"}${e.page ? `, page ${e.page}` : ""}`} className="mx-auto max-h-56 w-auto max-w-full rounded-lg" />
+          <p className="mt-2 text-xs text-ink-2">Full page shown. The exact location of this quote is unavailable.</p>
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer underline underline-offset-2">Expand page</summary>
+            {/* eslint-disable-next-line @next/next/no-img-element -- local page image prepared from the upload */}
+            <img src={page.url} alt={`${input?.label ?? "Source"}${e.page ? `, page ${e.page}` : ""}, expanded`} className="mt-2 h-auto w-full rounded-lg" />
+          </details>
+        </div>
+      ) : null}
       <figcaption className="text-sm">
         <span className="text-ink">&ldquo;{e.quote.replace(/\s+/g, " ")}&rdquo;</span>
         <span className="text-muted">
           {" "}
-          · {input?.label ?? "your answer"}
+          · {input?.label ?? (e.source_id === "answer" ? "your answer" : "source unavailable")}
           {e.page ? `, page ${e.page}` : ""}
           {e.region ? " · outlined by SAM 3.1" : ""}
         </span>
@@ -192,9 +207,13 @@ export function EvidenceDrawer({
               </dl>
             )}
 
-            <section className="flex flex-col gap-4" aria-label="Where it was read">
-              {(item ? item.evidence : [cls!.evidence]).map((e, n) => (
-                <Source key={n} inputs={inputs} e={e} />
+            <section className="flex flex-col gap-4" aria-label="Supporting sources">
+              <div>
+                <h3 className="text-sm font-medium text-ink">How we know</h3>
+                <p className="mt-1 text-xs text-ink-2">Review the sources and answers behind these details.</p>
+              </div>
+              {supportingEvidence(plan, (item ?? cls)!).map(({ evidence, reasons }, n) => (
+                <Source key={n} inputs={inputs} e={evidence} reasons={reasons} />
               ))}
             </section>
 

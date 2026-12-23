@@ -18,3 +18,20 @@ test("source highlights and items without coordinates open their details", async
   await found.getByRole("button", { name: /Problem Set 4/ }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: /Problem Set 4/ })).toBeVisible();
 });
+
+test("class details show the recorded source for each derived date and skipped break", async ({ page }) => {
+  await page.goto("/?tab=sources");
+  await page.getByRole("button", { name: "Try the sample week", exact: true }).click();
+  const sources = page.getByRole("region", { name: "Sources", exact: true });
+  await sources.getByRole("tab", { name: "Testudo screenshot" }).click();
+  await sources.getByRole("button", { name: /Review MATH141 discussion:/ }).first().click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toContainText("skips Thu Nov 26");
+  const proof = drawer.getByRole("region", { name: "Supporting sources" });
+  await expect(proof).toContainText("First day of classes");
+  await expect(proof).toContainText("Last day of classes");
+  const skipped = proof.locator("figure").filter({ hasText: /class skipped/ });
+  await expect(skipped).toContainText(/Thanksgiving break/);
+  await expect(skipped.getByRole("img")).toBeVisible();
+  await expect(skipped).toContainText("MATH141 syllabus");
+});
