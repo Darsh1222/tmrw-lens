@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="forum-display text-5xl">Page not found.</h1>
         <p className="text-lg text-ink-2">Check the address, or return to your workspace.</p>
         <Link href="/" className={buttonClass("primary")}>
-          Back to Lens
+          Back to Tomorrow Flow
         </Link>
       </main>
       <SiteFooter />

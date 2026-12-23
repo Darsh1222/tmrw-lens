@@ -123,7 +123,7 @@ function RecoveryWorkspace() {
   const loadHandoff = () => {
     try {
       const raw = sessionStorage.getItem(WORKSPACE_KEY);
-      if (!raw) throw new Error("No verified import is waiting. Open your Lens plan and choose Make a study plan.");
+      if (!raw) throw new Error("No verified import is waiting. Open your Tomorrow Flow plan and choose Make a study plan.");
       const data = ImportRequest.parse(JSON.parse(raw));
       invalidate();
       setPayload(data);
@@ -217,7 +217,7 @@ function RecoveryWorkspace() {
             Use my own week
           </button>
           <button className={buttonClass("quiet")} onClick={loadHandoff}>
-            Load verified Lens handoff
+            Load verified Tomorrow Flow handoff
           </button>
           <Link href="/#upload" className={buttonClass("plain")}>
             Read a syllabus or photo
@@ -502,7 +502,7 @@ function RecoveryWorkspace() {
         <details className="text-sm">
           <summary className="cursor-pointer">Load a detailed week as JSON</summary>
           <p className="my-2 text-ink-2">
-            Accepts the documented Lens rebuild request: one missed task, scheduled flexible tasks, fixed events,
+            Accepts the documented Tomorrow Flow rebuild request: one missed task, scheduled flexible tasks, fixed events,
             explicit windows, and preferences. Maximum 14 days. This runs in your browser.
           </p>
           <textarea
@@ -708,7 +708,7 @@ function RecoveryWorkspace() {
             <div className={panel}>
               <h3 className="forum-display text-2xl">Make an explicit decision</h3>
               <p>
-                Review availability or the remaining estimate, ask for help with scope, or request an extension. Lens
+                Review availability or the remaining estimate, ask for help with scope, or request an extension. Tomorrow Flow
                 will not change a deadline, remove work, or use sleep time to make the numbers fit.
               </p>
               <p className="text-sm text-ink-2">
@@ -813,7 +813,7 @@ function RecoveryWorkspace() {
                 <button
                   className={buttonClass("quiet")}
                   onClick={() =>
-                    download(recoveryCalendar(request, applied, new Date()), "text/calendar", "lens-recovery.ics")
+                    download(recoveryCalendar(request, applied, new Date()), "text/calendar", "tomorrow-flow-recovery.ics")
                   }
                 >
                   Export recovered sessions (.ics)
@@ -889,7 +889,7 @@ function RecoveryWorkspace() {
         </h2>
         <p className="text-sm text-ink-2">
           Work and replies stay in this browser tab. Memory is off by default and holds only category/time records and
-          rejected start hours. Saving it uses this browser’s local storage, not your Lens account or the server. On a
+          rejected start hours. Saving it uses this browser’s local storage, not your Tomorrow Flow account or the server. On a
           shared device, leave it off. Uploading a source through the separate reader uses its existing AI processing.
         </p>
         <label className="flex items-center gap-3 text-sm">

@@ -6,7 +6,7 @@ import { Nav } from "./Nav";
 // it's built on, and how it treats what you add.
 
 export const PITCH =
-  "Tomorrow Lens turns the messy paper of student life into a verified plan, and rebuilds it the moment life gets in the way."; // prettier-ignore
+  "Tomorrow Flow turns the messy paper of student life into a verified plan, and rebuilds it the moment life gets in the way."; // prettier-ignore
 
 export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
@@ -16,7 +16,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       </a>
       <div className="relative mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-8">
         <Link href="/" className="forum-display shrink-0 text-xl">
-          Tomorrow <span className="italic text-crimson">Lens</span>
+          Tomorrow <span className="italic text-crimson">Flow</span>
         </Link>
         <Nav home={home} />
       </div>
@@ -28,7 +28,7 @@ export function SiteFooter() {
   return (
     <footer className="lens-footer">
       <div>
-        <p className="forum-display">Tomorrow Lens</p>
+        <p className="forum-display">Tomorrow Flow</p>
         <span>A plan you can check. Room to change.</span>
       </div>
       <nav aria-label="Footer">

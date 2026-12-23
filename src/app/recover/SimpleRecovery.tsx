@@ -479,7 +479,7 @@ function RecoveryFlow({
                 </label>
               </div>
               <p className="text-sm text-ink-2">
-                Lens finds a complete plan around your saved classes and tasks, within {setup.studyStart ?? "09:00"}–
+                Tomorrow Flow finds a complete plan around your saved classes and tasks, within {setup.studyStart ?? "09:00"}–
                 {setup.studyEnd ?? "21:00"}. Review the proposed times before saving.
               </p>
               <details className="rounded-xl border border-line p-4 text-sm">
@@ -852,7 +852,7 @@ function RecoveryFlow({
                 </p>
                 <p className="mt-3 text-sm text-ink-2">
                   Try changing availability, checking the estimate, asking for help with scope, or requesting an
-                  extension. Lens won’t drop work or borrow sleep to make it fit. This search is limited to your loaded
+                  extension. Tomorrow Flow won’t drop work or borrow sleep to make it fit. This search is limited to your loaded
                   windows and up to eight sessions.
                 </p>
               </>
@@ -948,7 +948,7 @@ function RecoveryFlow({
                 transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
                 <p className="preferences-intro">
-                  Choose how Lens plans future tasks. Your saved schedule stays in place.
+                  Choose how Tomorrow Flow plans future tasks. Your saved schedule stays in place.
                 </p>
                 <div className="preferences-controls">
                   <div className="preference-group">

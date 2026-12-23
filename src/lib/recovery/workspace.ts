@@ -193,7 +193,7 @@ export function recoveryCalendar(req: RebuildRequest, proposal: Proposal, stamp:
   const utc = (s: string) => DateTime.fromISO(s).toUTC().toFormat("yyyyMMdd'T'HHmmss'Z'");
   const esc = (s: string) =>
     s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tomorrow Lens//Recovery//EN", "CALSCALE:GREGORIAN"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tomorrow Flow//Recovery//EN", "CALSCALE:GREGORIAN"];
   // This export contains recovered work only. Moving events in an external calendar requires its integration.
   proposal.placements.forEach((p, n) =>
     lines.push(
@@ -203,7 +203,7 @@ export function recoveryCalendar(req: RebuildRequest, proposal: Proposal, stamp:
       `DTSTART:${utc(p.start)}`,
       `DTEND:${utc(p.end)}`,
       `SUMMARY:${esc(p.title)}`,
-      "DESCRIPTION:Recovery approved in Tomorrow Lens. Check your existing calendar for duplicates.",
+      "DESCRIPTION:Recovery approved in Tomorrow Flow. Check your existing calendar for duplicates.",
       "END:VEVENT",
     ),
   );

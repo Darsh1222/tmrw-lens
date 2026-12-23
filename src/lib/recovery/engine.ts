@@ -367,6 +367,6 @@ export function recover(raw: RecoveryInput): RecoveryResult {
             ? "Update the remaining estimate before comparing plans. Record actual time after completion to improve future estimates."
             : input.obstacle === "interrupted"
               ? "Check your availability includes the interruption, then compare the smallest changes."
-              : "Choose the obstacle that best fits, or keep it unspecified. Lens does not infer a diagnosis from your reply.",
+              : "Choose the obstacle that best fits, or keep it unspecified. Tomorrow Flow does not infer a diagnosis from your reply.",
   };
 }

@@ -81,7 +81,7 @@ export function Upload({
       <div className="flex flex-col gap-2">
         <Reveal id="upload-title" className="forum-display text-3xl sm:text-4xl" text="Add your course material." />
         <p className="max-w-2xl text-ink-2">
-          Upload a syllabus, class schedule, or a photo of your notes. Review the dates and class times Lens finds, then choose a task to plan.
+          Upload a syllabus, class schedule, or a photo of your notes. Review the dates and class times Tomorrow Flow finds, then choose a task to plan.
         </p>
       </div>
 

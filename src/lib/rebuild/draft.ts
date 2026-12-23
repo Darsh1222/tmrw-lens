@@ -125,7 +125,7 @@ export function checkReason(raw: string): { ok: true; reason: string } | { ok: f
     .replace(/[.\s]+$/, "");
   if (reason.length < 3) return { ok: false, problem: "Give a short reason." };
   if (reason.length > 120) return { ok: false, problem: "Keep the reason under 120 characters." };
-  if (CLOCK.test(reason)) return { ok: false, problem: "Leave clock times out of the reason; Lens adds the time." };
+  if (CLOCK.test(reason)) return { ok: false, problem: "Leave clock times out of the reason; Tomorrow Flow adds the time." };
   if (UNKIND.test(reason))
     return {
       ok: false,

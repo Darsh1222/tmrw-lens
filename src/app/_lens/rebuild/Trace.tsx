@@ -17,7 +17,7 @@ import type { Draft } from "@/lib/rebuild/draft";
 import { money } from "../ui";
 import { span, twelveHour } from "./week";
 
-// "How Lens decided": the agent's tool calls, one row each, in plain English
+// "How Tomorrow Flow decided": the agent's tool calls, one row each, in plain English
 // ("Found open time: Wed 7–10 PM, Thu 7:30–9:30 AM"), with the call itself in
 // monospace when a row is opened. Rows appear as the run streams in; the list
 // keeps room for six so the page below doesn't jump.
@@ -98,7 +98,7 @@ export function Trace({
   const [open, setOpen] = useState(true);
   const [detail, setDetail] = useState<number | null>(null);
   return (
-    <section className="flex flex-col gap-2" aria-label="How Lens decided">
+    <section className="flex flex-col gap-2" aria-label="How Tomorrow Flow decided">
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -109,7 +109,7 @@ export function Trace({
           weight="light"
           style={{ transform: open ? "none" : "rotate(-90deg)", transition: "transform 200ms" }}
         />
-        How Lens decided
+        How Tomorrow Flow decided
         <span
           className="rounded-md px-2 py-0.5 text-xs font-normal"
           style={{ border: "1px solid var(--tm-border-strong)", color: "var(--tm-text-2)" }}
@@ -121,7 +121,7 @@ export function Trace({
         <ol className={`flex flex-col gap-1 ${reserve ? "min-h-[264px]" : ""}`}>
           {!reserve && (
             <li className="text-sm" style={{ color: "var(--tm-text-2)" }}>
-              Each step Lens takes shows here as it happens: the days it looked at, the open time it found, and what it
+              Each step Tomorrow Flow takes shows here as it happens: the days it looked at, the open time it found, and what it
               moved.
             </li>
           )}

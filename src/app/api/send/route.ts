@@ -15,7 +15,7 @@ const Body = z.object({ token: z.string().min(8).max(400), import: ImportRequest
 
 export async function POST(request: Request): Promise<Response> {
   const parsed = Body.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return Response.json({ error: "That isn't a plan Lens can send." }, { status: 400 });
+  if (!parsed.success) return Response.json({ error: "That isn't a plan Tomorrow Flow can send." }, { status: 400 });
   const { token, import: payload } = parsed.data;
   const env = readEnv();
   const key = createHash("sha256").update(JSON.stringify(payload)).digest("hex");
@@ -38,9 +38,9 @@ export async function POST(request: Request): Promise<Response> {
   if (res.status === 401 || res.status === 403)
     return Response.json({ error: "Tomorrow didn't accept that token. Copy a new one from Tomorrow's Settings." }, { status: 401 }); // prettier-ignore
   if (res.status === 404)
-    return Response.json({ error: "Tomorrow isn't ready for Lens imports yet." }, { status: 502 });
+    return Response.json({ error: "Tomorrow isn't ready for imports yet." }, { status: 502 });
   if (!res.ok) return Response.json({ error: `Tomorrow refused the import (${res.status}).` }, { status: 502 });
   const body = ImportResponse.safeParse(await res.json().catch(() => null));
-  if (!body.success) return Response.json({ error: "Tomorrow's reply wasn't what Lens expects." }, { status: 502 });
+  if (!body.success) return Response.json({ error: "Tomorrow's reply wasn't what Tomorrow Flow expects." }, { status: 502 });
   return Response.json(body.data);
 }

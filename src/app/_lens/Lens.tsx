@@ -186,7 +186,7 @@ export function Lens() {
           const body = res ? await res.json().catch(() => null) : null;
           if (!res?.ok || !body?.page) {
             failed.add(input.id);
-            update(input.id, (x) => ({ ...x, status: "error", error: body?.error ?? "Couldn't reach Lens. Check your connection and try again." })); // prettier-ignore
+            update(input.id, (x) => ({ ...x, status: "error", error: body?.error ?? "Couldn't reach Tomorrow Flow. Check your connection and try again." })); // prettier-ignore
             return;
           }
           update(input.id, (x) => {
@@ -405,7 +405,7 @@ export function Lens() {
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h3 id="results-title" className="forum-display text-2xl sm:text-3xl">
-                What Lens found.
+                What Tomorrow Flow found.
               </h3>
               {answers.length > 0 && (
                 <button onClick={() => setAnswers((xs) => xs.slice(0, -1))} className={buttonClass("plain")}>
@@ -421,7 +421,7 @@ export function Lens() {
             </p>
             {all.length === 0 ? (
               <p role="status" className="rounded-2xl border border-line bg-card p-4 text-sm">
-                Lens didn&apos;t find any dates or classes here. Try a sharper photo, or a page that lists dates.
+                Tomorrow Flow didn&apos;t find any dates or classes here. Try a sharper photo, or a page that lists dates.
               </p>
             ) : (
               !hintSeen && (

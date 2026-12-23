@@ -36,7 +36,7 @@ export function toIcs(plan: Plan, sources: SourceMeta[], now: Date): string {
   const { classes, items } = sendable(plan);
   const z = plan.zone;
   const stamp = DateTime.fromJSDate(now).toUTC().toFormat("yyyyMMdd'T'HHmmss'Z'");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tomorrow Lens//Lens plan//EN", "CALSCALE:GREGORIAN", `X-WR-TIMEZONE:${z}`]; // prettier-ignore
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tomorrow Flow//Tomorrow Flow plan//EN", "CALSCALE:GREGORIAN", `X-WR-TIMEZONE:${z}`]; // prettier-ignore
   const proof = (e: { quote: string; computed_from: string | null }[]) =>
     e.map((x) => `"${x.quote}"${x.computed_from ? ` (${x.computed_from})` : ""}`).join("\n");
 
@@ -52,7 +52,7 @@ export function toIcs(plan: Plan, sources: SourceMeta[], now: Date): string {
       `RRULE:${c.rrule.replace(/^RRULE:/, "")}`,
       ...c.skip_dates.map((s) => `EXDATE;TZID=${z}:${local(s.date, c.start)}`),
       ...(c.location ? [`LOCATION:${esc(c.location)}`] : []),
-      `DESCRIPTION:${esc(`${c.marker ? `${c.marker}\n` : ""}From Lens. ${proof(imp.evidence)}`)}`,
+      `DESCRIPTION:${esc(`${c.marker ? `${c.marker}\n` : ""}From Tomorrow Flow. ${proof(imp.evidence)}`)}`,
       "END:VEVENT",
     );
   }
@@ -70,7 +70,7 @@ export function toIcs(plan: Plan, sources: SourceMeta[], now: Date): string {
       `SUMMARY:${esc(`${i.course ? `${i.course}: ` : ""}${imp.title}${i.tentative ? " (tentative)" : ""}`)}`,
       ...when,
       ...(i.tentative ? ["STATUS:TENTATIVE"] : []),
-      `DESCRIPTION:${esc(`${i.tentative ? `The syllabus says "${i.tentative.text}".\n` : ""}From Lens. ${proof(imp.evidence)}`)}`, // prettier-ignore
+      `DESCRIPTION:${esc(`${i.tentative ? `The syllabus says "${i.tentative.text}".\n` : ""}From Tomorrow Flow. ${proof(imp.evidence)}`)}`, // prettier-ignore
       "END:VEVENT",
     );
   }

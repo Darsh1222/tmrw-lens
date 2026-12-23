@@ -87,12 +87,12 @@ export function SendPanel({ plan, sources }: { plan: Plan; sources: SourceMeta[]
   };
   const download = () => {
     const payload = build();
-    if (payload) save(JSON.stringify(payload, null, 2), "application/json", "lens-import.json");
+    if (payload) save(JSON.stringify(payload, null, 2), "application/json", "tomorrow-flow-import.json");
   };
   // The same verified items, for any calendar app: a file, nothing sent anywhere.
   const calendar = () => {
     try {
-      save(toIcs(plan, sources, new Date()), "text/calendar", "lens-plan.ics");
+      save(toIcs(plan, sources, new Date()), "text/calendar", "tomorrow-flow-plan.ics");
     } catch (e) {
       setState({ s: "error", message: e instanceof NotSendable ? `Not saved: ${e.message}.` : "Nothing to add yet." });
     }

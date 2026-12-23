@@ -46,7 +46,7 @@ export async function POST(request: Request): Promise<Response> {
   const key = JSON.stringify(req);
   const hit = await cache.get<Omit<DemoReply, "cached">>(key).catch(() => null);
   if (hit) return Response.json({ ...hit, cached: true } satisfies DemoReply);
-  if (!env.META_API_KEY) return fail(503, "Live runs aren't set up on this copy of Lens.");
+  if (!env.META_API_KEY) return fail(503, "Live runs aren't set up on this copy of Tomorrow Flow.");
 
   const { payer, setCookie } = visitorPayer(env, request);
   const headers: Record<string, string> = setCookie ? { "Set-Cookie": setCookie } : {};

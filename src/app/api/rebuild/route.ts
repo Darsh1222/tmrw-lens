@@ -56,7 +56,7 @@ export async function POST(request: Request): Promise<Response> {
     if (e instanceof LimitReached)
       return fail(
         e.code === "user_limit" ? 429 : 503,
-        e.code === "user_limit" ? "This person's rebuilds are used up for today." : "Lens's budget for Tomorrow is used up for today.", // prettier-ignore
+        e.code === "user_limit" ? "This person's rebuilds are used up for today." : "Tomorrow Flow's budget for Tomorrow is used up for today.", // prettier-ignore
         { code: e.code },
         { "Retry-After": String(e.retryAfterSeconds) },
       );

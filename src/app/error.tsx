@@ -17,7 +17,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
           Try again
         </button>
         <Link href="/" className={buttonClass("quiet")}>
-          Back to Lens
+          Back to Tomorrow Flow
         </Link>
       </div>
     </main>

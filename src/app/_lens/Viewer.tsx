@@ -6,7 +6,7 @@ import type { Status } from "@/lib/plan/types";
 import type { Evidence } from "@/lib/schemas/evidence";
 import type { Input } from "./types";
 
-// The source with what Lens read from it drawn on top: SAM 3.1's outline of
+// The source with what Tomorrow Flow read from it drawn on top: SAM 3.1's outline of
 // each sticky note, sheet, or board in gilt, and a box around each quote.
 // When results arrive the outlines draw on one by one (80ms apart), then the
 // line boxes, and then the plan's cards arrive: only once the photo is in view
@@ -110,7 +110,7 @@ export function Viewer({
                 src={page.url}
                 width={page.width}
                 height={page.height}
-                alt={`Your ${input.label}${page.page ? `, page ${page.page}` : ""}, with what Lens read outlined`}
+                alt={`Your ${input.label}${page.page ? `, page ${page.page}` : ""}, with what Tomorrow Flow read outlined`}
                 className="block h-auto w-full"
               />
               <svg

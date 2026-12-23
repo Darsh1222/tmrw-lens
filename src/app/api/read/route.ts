@@ -83,7 +83,7 @@ export async function POST(request: Request): Promise<Response> {
         e.code === "user_limit" ? 429 : 503,
         e.code === "user_limit"
           ? "That's all the free reading for today. Come back tomorrow; the sample week is always free."
-          : "Lens has read all it can for visitors today. Come back tomorrow; the sample week is always free.",
+          : "Tomorrow Flow has read all it can for visitors today. Come back tomorrow; the sample week is always free.",
         { ...headers, "Retry-After": String(e.retryAfterSeconds) },
         e.code,
       );

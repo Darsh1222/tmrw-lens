@@ -5,7 +5,7 @@ import "./globals.css";
 import "./_workspace/workspace.css";
 
 export const metadata: Metadata = {
-  title: "Tomorrow Lens",
+  title: "Tomorrow Flow",
   description:
     "Verify course deadlines, plan study time around your commitments, and recover unfinished work when plans change.",
 };

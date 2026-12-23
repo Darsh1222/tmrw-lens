@@ -289,7 +289,7 @@ export function LiveSchedule({
               ? "Time provided by the course material."
               : deadlineDetails.timeOrigin === "user"
                 ? "Time chosen by you; the source may provide only the date."
-                : "No clock time was provided. Lens has not assumed one."}
+                : "No clock time was provided. Tomorrow Flow has not assumed one."}
           </p>
           {deadlineDetails.evidence.map((e, n) => (
             <blockquote key={n}>
@@ -541,7 +541,7 @@ export function LiveSchedule({
           <div className="calendar-empty">
             <CalendarBlank size={32} weight="light" />
             <p>Your schedule belongs here.</p>
-            <span>Save your reviewed class schedule, then add a task. Lens finds study time around it.</span>
+            <span>Save your reviewed class schedule, then add a task. Tomorrow Flow finds study time around it.</span>
           </div>
         )}
       </div>

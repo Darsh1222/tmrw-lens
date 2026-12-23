@@ -142,7 +142,7 @@ export function NextStepCard({
     const url = URL.createObjectURL(
       new Blob([recoveryCalendar(task.input.request, task.plan, new Date())], { type: "text/calendar" }),
     );
-    Object.assign(document.createElement("a"), { href: url, download: "lens-next-step.ics" }).click();
+    Object.assign(document.createElement("a"), { href: url, download: "tomorrow-flow-next-step.ics" }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   return (
@@ -423,7 +423,7 @@ export function NextStepCard({
             <p className="mt-3 text-ink-2">
               {sourceMatchesDeadline(task)
                 ? task.source.time
-                  ? "Matches the confirmed Lens source date and time."
+                  ? "Matches the confirmed Tomorrow Flow source date and time."
                   : "The source provides the date. You chose the time."
                 : "You changed the task or deadline. The source below is context; it does not verify your edited deadline."}
             </p>
@@ -442,7 +442,7 @@ export function NextStepCard({
           <p className="mt-3 text-ink-2">
             {task.example
               ? "This deadline belongs to the made-up example week."
-              : "This deadline was entered by you. Lens has not verified it against a document."}
+              : "This deadline was entered by you. Tomorrow Flow has not verified it against a document."}
           </p>
         )}
       </details>

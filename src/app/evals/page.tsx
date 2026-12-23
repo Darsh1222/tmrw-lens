@@ -4,12 +4,12 @@ import extract from "../../../evals/extract/results.json";
 import rebuild from "../../../evals/rebuild/results.json";
 import { SiteFooter, SiteHeader } from "../_lens/Chrome";
 
-// How Lens is measured, from the eval results in the repo (the same files CI
+// How Tomorrow Flow is measured, from the eval results in the repo (the same files CI
 // replays). Everything here is synthetic: made-up schedules, syllabi, photos.
 
 export const metadata: Metadata = {
-  title: "Checks and results · Tomorrow Lens",
-  description: "How Lens is measured: verification, invented dates, rebuilds, and text-a-photo, with cost per call.",
+  title: "Checks and results · Tomorrow Flow",
+  description: "How Tomorrow Flow is measured: verification, invented dates, rebuilds, and text-a-photo, with cost per call.",
 };
 
 const x = extraction.headline;
@@ -92,7 +92,7 @@ export default function Evals() {
       <SiteHeader />
       <main id="main" className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-20 px-4 pb-24 pt-12 sm:px-8 sm:pt-16">
         <header className="flex max-w-3xl flex-col gap-4">
-          <h1 className="text-3xl font-medium leading-tight">How we check Lens</h1>
+          <h1 className="text-3xl font-medium leading-tight">How we check Tomorrow Flow</h1>
           <p className="text-lg text-ink-2">
             These checks cover reading course material, resolving conflicting dates, and recovering missed sessions.
             The figures below come from recorded AI runs on synthetic examples.

@@ -101,14 +101,14 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate grid items-center gap-10 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
       <Contours />
       <div className="flex flex-col gap-6">
-        <span className="forum-caps">Tomorrow Lens</span>
+        <span className="forum-caps">Tomorrow Flow</span>
         <Reveal as="h1" atLoad id="hero-title" className="forum-display text-[2.75rem] leading-[1.05] sm:text-6xl" text="Your week changes. Your plan can *too*." />
         <p className="max-w-xl text-lg text-ink-2">
           Turn course information into a plan you can check. When something gets in the way, find a new time without starting over.
         </p>
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/recover" className={buttonClass("primary", "px-5")}>Try Lens</Link>
+            <Link href="/recover" className={buttonClass("primary", "px-5")}>Try Tomorrow Flow</Link>
             <a href="#upload" className={buttonClass("quiet", "px-5")}>Add a syllabus or photo</a>
           </div>
           <p className="text-sm text-ink-2">Start with one task, or try an example. No account needed.</p>

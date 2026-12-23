@@ -5,7 +5,7 @@ import { MissDemo } from "../_lens/MissDemo";
 import { buttonClass } from "../_lens/styles";
 
 export const metadata: Metadata = {
-  title: "How Lens works · Tomorrow Lens",
+  title: "How Tomorrow Flow works · Tomorrow Flow",
   description: "Check a deadline, preview study time, and recover unfinished work without restarting your progress.",
 };
 const steps = [
@@ -23,7 +23,7 @@ const steps = [
   },
   {
     title: "Recover without restarting",
-    text: "Apply the example plan, mark the ten-minute step finished, then choose Plans changed. Lens replans the remaining fifty minutes and keeps the ten you finished.",
+    text: "Apply the example plan, mark the ten-minute step finished, then choose Plans changed. Tomorrow Flow replans the remaining fifty minutes and keeps the ten you finished.",
     href: "/?tab=week&example=stuck&view=plan",
     action: "Try the recovery example",
   },
@@ -47,7 +47,7 @@ export default function DemoGuide() {
             Try the example plan
           </Link>
         </header>
-        <ol className="grid gap-5 md:grid-cols-3" aria-label="Try the full Lens workflow">
+        <ol className="grid gap-5 md:grid-cols-3" aria-label="Try the full Tomorrow Flow workflow">
           {steps.map((step, n) => (
             <li key={step.title} className="flex flex-col gap-4 rounded-xl border border-line bg-card p-5">
               <h2 className="text-xl font-medium">
@@ -70,7 +70,7 @@ export default function DemoGuide() {
             study sessions as a calendar file.
           </p>
           <p className="text-sm text-ink-2">
-            Lens keeps your reviewed schedule and approved tasks on this device. Add another task without replacing
+            Tomorrow Flow keeps your reviewed schedule and approved tasks on this device. Add another task without replacing
             earlier work. Calendar downloads do not update existing external events.
           </p>
           <Link href="/?tab=sources" className="self-start text-sm underline underline-offset-4">
@@ -99,7 +99,7 @@ export default function DemoGuide() {
           </p>
           <p className="text-sm text-ink-2">
             Current evaluations use synthetic data and recorded model outputs. Student testing is still needed to
-            measure whether Lens saves time or makes recovery easier.
+            measure whether Tomorrow Flow saves time or makes recovery easier.
           </p>
           <Link href="/evals" className="self-start text-sm underline underline-offset-4">
             View test results and their limits

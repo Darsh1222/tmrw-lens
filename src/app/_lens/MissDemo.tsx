@@ -417,7 +417,7 @@ export function MissDemo() {
           />
           <p className="text-xs" style={{ color: "var(--tm-text-2)" }}>
             Change it and press Play to run Muse Spark on your reply: about a cent, a few runs per visitor, within
-            Lens&apos;s daily spending limit. Try &quot;practice ran late, home by 10&quot;.
+            Tomorrow Flow’s daily spending limit. Try &quot;practice ran late, home by 10&quot;.
           </p>
         </div>
         <div className="flex flex-col gap-2">
@@ -465,9 +465,9 @@ function Frame({
       >
         <header className="flex flex-col gap-2">
           <span className="forum-caps">III · Rebuild</span>
-          <Reveal className="forum-display text-3xl sm:text-4xl" text="Miss a session. Lens rebuilds the week." />
+          <Reveal className="forum-display text-3xl sm:text-4xl" text="Miss a session. Tomorrow Flow rebuilds the week." />
           <p className="max-w-2xl text-base" style={{ color: "var(--tm-text-2)" }}>
-            When a planned session passes undone, Tomorrow asks once. Lens decides what moves and why, code checks every
+            When a planned session passes undone, Tomorrow asks once. Tomorrow Flow decides what moves and why, code checks every
             move against the free time, and Tomorrow sends one text.
           </p>
         </header>

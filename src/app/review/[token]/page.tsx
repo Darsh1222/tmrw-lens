@@ -9,14 +9,14 @@ import { assemble, type ExtractResponse, type ExtractState } from "@/lib/tomorro
 import { SiteFooter, SiteHeader } from "../../_lens/Chrome";
 import { Badge } from "../../_lens/ui";
 
-// The review link in a text-a-photo response: what Lens read from the photo,
+// The review link in a text-a-photo response: what Tomorrow Flow read from the photo,
 // what's ready to add, what it would change, and what it needs to ask. The
 // link holds the key to what was read; it lasts 24 hours. Answers go by
 // replying to Tomorrow's text. Not indexed, and the link isn't sent as a
 // referrer to anywhere this page links.
 
 export const metadata: Metadata = {
-  title: "Review · Tomorrow Lens",
+  title: "Review · Tomorrow Flow",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };
@@ -29,7 +29,7 @@ export default function Page({ params }: { params: Promise<{ token: string }> })
     <>
       <SiteHeader />
       <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-12 sm:px-8">
-        <h1 className="forum-display text-4xl">What Lens read from your photo.</h1>
+        <h1 className="forum-display text-4xl">What Tomorrow Flow read from your photo.</h1>
         <Suspense fallback={<p className="text-ink-2">Loading…</p>}>
           {params.then(({ token }) => (
             <Review token={decodeURIComponent(token)} />
@@ -123,7 +123,7 @@ async function Review({ token }: { token: string }) {
         </p>
       )}
       <p className="text-xs text-ink-2">
-        Answer by replying to Tomorrow&apos;s text. Lens didn&apos;t keep your photo, only what it read from it, and
+        Answer by replying to Tomorrow&apos;s text. Tomorrow Flow didn&apos;t keep your photo, only what it read from it, and
         this link stops working {new Date(loaded.expires_at).toUTCString().replace(" GMT", " UTC")}.
       </p>
     </div>

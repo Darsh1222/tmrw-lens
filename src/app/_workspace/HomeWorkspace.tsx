@@ -203,7 +203,7 @@ function Workspace() {
       <div
         className="workspace-tabs"
         role="tablist"
-        aria-label="Lens workspace"
+        aria-label="Tomorrow Flow workspace"
         onKeyDown={(event) => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
@@ -401,7 +401,7 @@ function Workspace() {
         )}
       </section>
       <section className="workspace-how" id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How Lens helps</h2>
+        <h2 id="how-title">How Tomorrow Flow helps</h2>
         <p>
           <strong>Check the source.</strong> Review deadlines from your course material. <strong>Make room.</strong>{" "}
           Plan around your commitments. <strong>Keep going.</strong> Adjust unfinished work when life changes.
