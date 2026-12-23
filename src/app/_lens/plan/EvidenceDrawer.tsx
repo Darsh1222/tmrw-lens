@@ -6,6 +6,7 @@ import type { Answer } from "@/lib/plan/answer";
 import { explainCheck, explainDate, explainTime } from "@/lib/plan/explain";
 import { formatTime } from "@/lib/plan/merge";
 import { supportingEvidence } from "@/lib/plan/provenance";
+import { locatePdfQuote } from "@/lib/images/pdf-text-location";
 import type { Plan } from "@/lib/plan/types";
 import { formatDate, WEEKDAY_NAMES } from "@/lib/resolve/dates";
 import type { Evidence } from "@/lib/schemas/evidence";
@@ -22,11 +23,16 @@ const MEETING = { lecture: "lecture", discussion: "discussion", lab: "lab", othe
 function Source({ inputs, e, reasons }: { inputs: Input[]; e: Evidence; reasons: string[] }) {
   const input = inputs.find((i) => i.id === e.source_id);
   const page = input?.pages.find((p) => (p.page ?? null) === (e.page ?? null)) ?? null;
+  const located = !e.bbox && page ? locatePdfQuote(page.textRuns, e.quote) : null;
+  const displayEvidence = located ? { ...e, bbox: located } : e;
   return (
     <figure className="flex flex-col gap-2 rounded-xl border border-line p-4">
       <div className="text-xs font-medium text-ink-2">{reasons.join(" · ")}</div>
-      {page?.url && e.bbox ? (
-        <Crop page={page} evidence={e} maxHeight={220} />
+      {page?.url && displayEvidence.bbox ? (
+        <>
+          <Crop page={page} evidence={displayEvidence} maxHeight={220} />
+          {located && <p className="text-xs text-ink-2">The highlighted line matches the quote in this PDF&apos;s text.</p>}
+        </>
       ) : page?.url ? (
         <div className="rounded-lg border border-line bg-well p-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- local page image prepared from the upload */}

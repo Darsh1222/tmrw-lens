@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion, useSeen } from "./useSeen";
+import { locatePdfQuote } from "@/lib/images/pdf-text-location";
 import type { Status } from "@/lib/plan/types";
 import type { Evidence } from "@/lib/schemas/evidence";
 import type { Input } from "./types";
@@ -45,7 +46,12 @@ export function Viewer({
   const input = inputs.find((i) => i.id === at.input) ?? inputs[0];
   const page = input ? input.pages[Math.min(at.page, input.pages.length - 1)] : null;
   const here = page
-    ? marks.filter((m) => m.evidence.source_id === input!.id && (m.evidence.page ?? null) === (page.page ?? null))
+    ? marks
+        .filter((m) => m.evidence.source_id === input!.id && (m.evidence.page ?? null) === (page.page ?? null))
+        .map((m) => {
+          const bbox = m.evidence.bbox ?? locatePdfQuote(page.textRuns, m.evidence.quote);
+          return bbox && !m.evidence.bbox ? { ...m, evidence: { ...m.evidence, bbox } } : m;
+        })
     : [];
   // One outline per SAM object, however many items sit on it.
   const regions = [

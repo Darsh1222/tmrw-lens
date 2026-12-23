@@ -30,8 +30,12 @@ test("class details show the recorded source for each derived date and skipped b
   const proof = drawer.getByRole("region", { name: "Supporting sources" });
   await expect(proof).toContainText("First day of classes");
   await expect(proof).toContainText("Last day of classes");
+  const firstDay = proof.locator("figure").filter({ hasText: "First day of classes" });
+  await expect(firstDay).toContainText("The highlighted line matches the quote in this PDF's text.");
+  await expect(firstDay.getByRole("img")).toHaveAttribute("aria-label", /Classes begin Monday, August 31, 2026/);
   const skipped = proof.locator("figure").filter({ hasText: /class skipped/ });
   await expect(skipped).toContainText(/Thanksgiving break/);
+  await expect(skipped).toContainText("The highlighted line matches the quote in this PDF's text.");
   await expect(skipped.getByRole("img")).toBeVisible();
   await expect(skipped).toContainText("MATH141 syllabus");
 });

@@ -12,6 +12,7 @@ import {
   xlsxText,
 } from "@/lib/files/convert";
 import { readExif } from "@/lib/images/exif";
+import type { PdfTextRun } from "@/lib/images/pdf-text-location";
 import type { PageReading } from "@/lib/plan/types";
 import type { SourceKind } from "@/lib/schemas/evidence";
 
@@ -32,6 +33,8 @@ export type PreparedPage = {
   width: number;
   height: number;
   text: string | null;
+  /** Text-layer runs with page coordinates, only where the PDF provides usable geometry. */
+  textRuns?: PdfTextRun[];
 };
 
 export type Prepared = {
@@ -142,6 +145,25 @@ async function renderPdf(file: Blob): Promise<{ pages: PreparedPage[]; total: nu
         .map((it) => ("str" in it ? it.str + (it.hasEOL ? "\n" : " ") : ""))
         .join("")
         .trim();
+      const textRuns: PdfTextRun[] = [];
+      const clamp = (x: number) => Math.min(1, Math.max(0, x));
+      for (const item of content.items) {
+        if (!("str" in item) || !item.str.trim() || item.dir === "rtl" || item.width <= 0) continue;
+        const tx = pdfjs.Util.transform(viewport.transform, item.transform);
+        const height = Math.hypot(tx[2], tx[3]);
+        // Avoid inventing boxes for rotated, vertical, or malformed text.
+        if (!height || Math.abs(tx[1]) > 0.01 || Math.abs(tx[2]) > 0.01 || content.styles[item.fontName]?.vertical) continue;
+        const style = content.styles[item.fontName];
+        const ascent = style?.ascent ?? 0.8;
+        const descent = style?.descent ?? -0.2;
+        const bbox = {
+          x0: clamp(tx[4] / c.width),
+          y0: clamp((tx[5] - height * ascent) / c.height),
+          x1: clamp((tx[4] + item.width * viewport.scale) / c.width),
+          y1: clamp((tx[5] - height * descent) / c.height),
+        };
+        if (bbox.x1 > bbox.x0 && bbox.y1 > bbox.y0) textRuns.push({ text: item.str, bbox });
+      }
       let blob = await canvasBlob(c, "image/png");
       // A scanned page can be a big PNG; a JPEG keeps every request small.
       if (blob.size > 3_000_000) blob = await canvasBlob(c, "image/jpeg", 0.9);
@@ -152,6 +174,7 @@ async function renderPdf(file: Blob): Promise<{ pages: PreparedPage[]; total: nu
         width: c.width,
         height: c.height,
         text: text || null,
+        textRuns,
       });
     }
   } finally {
