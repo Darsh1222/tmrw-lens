@@ -277,7 +277,7 @@ export function Lens() {
     setAnswers((xs) => [...xs, a]);
   }
 
-  function select(id: string) {
+  function select(id: string, keepSource = false) {
     if (id.startsWith("saved:")) {
       const task = savedWeek.tasks.find((x) => x.task.id === id.slice(6))?.task;
       if (task) {
@@ -292,7 +292,7 @@ export function Lens() {
     setDrawer(id);
     const ev = plan?.items.find((i) => i.id === id)?.evidence[0] ?? plan?.classes.find((c) => c.id === id)?.evidence;
     const input = ev && inputs.find((i) => i.id === ev.source_id);
-    if (ev && input) setAt({ input: input.id, page: Math.max(0, input.pages.findIndex((p) => (p.page ?? null) === (ev.page ?? null))) }); // prettier-ignore
+    if (!keepSource && ev && input) setAt({ input: input.id, page: Math.max(0, input.pages.findIndex((p) => (p.page ?? null) === (ev.page ?? null))) }); // prettier-ignore
   }
 
   // New readings: draw the outlines again, then bring the cards in. A fallback makes sure they always arrive.
@@ -339,8 +339,8 @@ export function Lens() {
 
   const marks: Mark[] = plan
     ? [
-        ...plan.classes.map((c) => ({ id: c.id, evidence: c.evidence, status: c.status })),
-        ...plan.items.flatMap((i) => i.evidence.map((evidence) => ({ id: i.id, evidence, status: i.status }))),
+        ...plan.classes.map((c) => ({ id: c.id, label: `${c.course ?? "Course"} ${c.meeting_type === "other" ? c.title ?? "class" : c.meeting_type}`, evidence: c.evidence, status: c.status })),
+        ...plan.items.flatMap((i) => i.evidence.map((evidence) => ({ id: i.id, label: i.title, evidence, status: i.status }))),
       ]
     : [];
   const questions = plan ? [...plan.questions].sort((a, b) => Number(later.includes(a.id)) - Number(later.includes(b.id))) : []; // prettier-ignore
@@ -443,7 +443,7 @@ export function Lens() {
                 onAt={setAt}
                 marks={marks}
                 selected={selected}
-                onSelect={select}
+                onSelect={(id) => select(id, true)}
                 reveal={reveal}
                 onRevealed={revealed}
               />

@@ -13,7 +13,7 @@ import type { Input } from "./types";
 // (useSeen), paused while it isn't, with a Replay after; not at all under
 // reduced motion. The selected item is drawn strongest.
 
-export type Mark = { id: string; evidence: Evidence; status: Status };
+export type Mark = { id: string; label: string; evidence: Evidence; status: Status };
 
 const STAGGER = 80;
 
@@ -70,6 +70,7 @@ export function Viewer({
   const state = !reveal || reduced || finished ? "done" : !started ? "idle" : visible ? "playing" : "paused";
   const delay = (n: number) => (animate ? { animationDelay: `${Math.min(n, 24) * STAGGER}ms` } : undefined);
   const ordered = [...boxes.filter((m) => m.id !== selected), ...boxes.filter((m) => m.id === selected)];
+  const listed = [...new Map(here.map((m) => [m.id, m])).values()];
 
   return (
     <section aria-label="Sources" className="flex flex-col gap-3">
@@ -155,12 +156,21 @@ export function Viewer({
                       pathLength={1}
                       className={`cursor-pointer ${animate ? "forum-draw" : ""}`}
                       style={delay(regions.length + n)}
-                      fill={on ? "color-mix(in srgb, var(--tm-butter) 45%, transparent)" : "transparent"}
-                      stroke={m.status === "conflict" ? "var(--tm-crimson)" : "var(--tm-text)"}
-                      strokeOpacity={on ? 1 : 0.55}
-                      strokeWidth={on ? 2.5 : 1.25}
+                      fill={on ? "rgba(255, 209, 88, 0.32)" : "rgba(255, 210, 90, 0.16)"}
+                      stroke={m.status === "conflict" ? "#b42345" : "#9b6500"}
+                      strokeOpacity={1}
+                      strokeWidth={on ? 3 : 2}
                       vectorEffect="non-scaling-stroke"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Review ${m.label}: ${m.evidence.quote}`}
                       onClick={() => onSelect(m.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          onSelect(m.id);
+                        }
+                      }}
                     >
                       <title>{m.evidence.quote}</title>
                     </rect>
@@ -193,6 +203,28 @@ export function Viewer({
           </pre>
         )}
       </div>
+      {listed.length > 0 && (
+        <section aria-label="Items found on this page" className="rounded-xl border border-line bg-card p-4">
+          <h3 className="text-sm font-medium text-ink">Found on this page</h3>
+          <p className="mt-1 text-xs text-ink-2">
+            Select an item to review its details and source. Some documents don&apos;t provide an exact location for a highlight.
+          </p>
+          <ul className="mt-3 grid gap-2">
+            {listed.map((m) => (
+              <li key={m.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(m.id)}
+                  className="flex min-h-11 w-full items-start justify-between gap-4 rounded-lg border border-line px-3 py-2 text-left text-sm transition-colors hover:border-line-strong hover:bg-well focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <span className="min-w-0"><span className="block font-medium text-ink">{m.label}</span><span className="block text-xs text-ink-2">{m.evidence.quote}</span></span>
+                  <span aria-hidden="true" className="text-ink-2">↗</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </section>
   );
 }
